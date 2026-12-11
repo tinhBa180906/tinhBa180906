@@ -53,13 +53,13 @@
 ### 📊 GitHub Analytics
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=tinhBa180906&theme=transparent&hide_border=true&ring=38bdf8&fire=38bdf8&currStreakLabel=38bdf8&sideLabels=c9d1d9&currStreakNum=f8fafc&sideNums=f8fafc&dates=8b949e" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=tinhBa180906&theme=transparent&hide_border=true&ring=39d353&fire=39d353&currStreakLabel=39d353&sideLabels=c9d1d9&currStreakNum=f8fafc&sideNums=f8fafc&dates=8b949e" alt="GitHub Streak" />
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="https://ghchart.rshah.org/38bdf8/tinhBa180906" width="90%" alt="GitHub Contribution Chart" />
+  <img src="https://ghchart.rshah.org/39d353/tinhBa180906" width="90%" alt="GitHub Contribution Chart" />
 </div>
 
 ---
