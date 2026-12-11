@@ -59,7 +59,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://ghchart.rshah.org/39d353/tinhBa180906" width="90%" alt="GitHub Contribution Chart" />
+  <img src="https://raw.githubusercontent.com/tinhBa180906/tinhBa180906/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub Contribution Snake" />
 </div>
 
 ---
