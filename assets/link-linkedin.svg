@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 36" width="124" height="36" fill="none">
+  <defs>
+    <linearGradient id="pill-bg-li" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#111827" stop-opacity="0.94" />
+    </linearGradient>
+    <linearGradient id="pill-rim-li" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+    </linearGradient>
+    <linearGradient id="pill-glint-li" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="122" height="34" rx="10" fill="url(#pill-bg-li)" stroke="url(#pill-rim-li)" stroke-width="1" />
+  <line x1="16" y1="1.5" x2="108" y2="1.5" stroke="url(#pill-glint-li)" stroke-width="1" />
+
+  <!-- Crisp LinkedIn Icon -->
+  <rect x="23" y="11" width="14" height="14" rx="2.5" stroke="#c084fc" stroke-width="1.35" />
+  <circle cx="26.8" cy="15.2" r="0.95" fill="#c084fc" />
+  <line x1="26.8" y1="17.5" x2="26.8" y2="21.8" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M30 21.8v-4.3m0 1.4c.45-.9 1.25-1.35 2.15-1.35 1.1 0 1.75.7 1.75 1.95v2.3" stroke="#c084fc" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="45" y="22.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#e2e8f0" text-rendering="geometricPrecision">
+    LinkedIn
+  </text>
+</svg>

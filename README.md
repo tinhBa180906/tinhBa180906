@@ -11,11 +11,11 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/tinhBa180906">GitHub</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="mailto:khuatbatinh18092006@gmail.com">Email</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="[LINK_LINKEDIN]">LinkedIn</a>
+  <a href="https://github.com/tinhBa180906"><img src="./assets/link-github.svg" alt="GitHub" /></a>
+  &nbsp;&nbsp;
+  <a href="mailto:khuatbatinh18092006@gmail.com"><img src="./assets/link-email.svg" alt="Email" /></a>
+  &nbsp;&nbsp;
+  <a href="[LINK_LINKEDIN]"><img src="./assets/link-linkedin.svg" alt="LinkedIn" /></a>
 </p>
 
 </div>
