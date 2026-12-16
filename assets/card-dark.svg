@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" fill="none">
+  <defs>
+    <!-- Ambient Mesh Gradients -->
+    <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orb-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.38" />
+      <stop offset="55%" stop-color="#4f46e5" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orb-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Frosted Glass Surface -->
+    <linearGradient id="glass-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.075" />
+      <stop offset="45%" stop-color="#94a3b8" stop-opacity="0.028" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.045" />
+    </linearGradient>
+
+    <!-- 1px Specular Glass Rim -->
+    <linearGradient id="glass-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.20" />
+      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+    </linearGradient>
+
+    <!-- Specular Light Sweep -->
+    <linearGradient id="sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Hairline Divider -->
+    <linearGradient id="divider-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="20%" stop-color="#94a3b8" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="80%" stop-color="#818cf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Blur Filter for Ambient Orbs -->
+    <filter id="mesh-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="36" />
+    </filter>
+
+    <clipPath id="card-clip">
+      <rect x="40" y="32" width="800" height="356" rx="22" />
+    </clipPath>
+
+    <style>
+      .sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      .orb-a {
+        animation: driftA 11s ease-in-out infinite;
+        transform-origin: 210px 120px;
+      }
+      .orb-b {
+        animation: driftB 13s ease-in-out infinite;
+        transform-origin: 690px 300px;
+      }
+      .orb-c {
+        animation: driftC 15s ease-in-out infinite;
+        transform-origin: 540px 100px;
+      }
+      .sweep {
+        animation: specularSweep 9s ease-in-out infinite;
+      }
+      .pulse-dot {
+        animation: pulseGlow 3.2s ease-in-out infinite;
+      }
+      .signal-wave {
+        stroke-dasharray: 240;
+        stroke-dashoffset: 240;
+        animation: traceWave 8s ease-in-out infinite;
+      }
+
+      @keyframes driftA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.9; }
+        50% { transform: translate(28px, 16px) scale(1.08); opacity: 1; }
+      }
+      @keyframes driftB {
+        0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.85; }
+        50% { transform: translate(-26px, -18px) scale(1.1); opacity: 1; }
+      }
+      @keyframes driftC {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.7; }
+        50% { transform: translate(-18px, 22px); opacity: 0.95; }
+      }
+      @keyframes specularSweep {
+        0%, 15% { transform: translateX(-340px) skewX(-22deg); opacity: 0; }
+        35% { opacity: 1; }
+        65%, 100% { transform: translateX(980px) skewX(-22deg); opacity: 0; }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.45; r: 3; }
+        50% { opacity: 1; r: 4; }
+      }
+      @keyframes traceWave {
+        0% { stroke-dashoffset: 240; opacity: 0.15; }
+        45% { stroke-dashoffset: 0; opacity: 0.55; }
+        80%, 100% { stroke-dashoffset: -240; opacity: 0.15; }
+      }
+    </style>
+  </defs>
+
+  <!-- Seamless GitHub Dark Canvas -->
+  <rect width="880" height="420" fill="#0d1117" />
+
+  <!-- Ambient Mesh Glow Behind Glass -->
+  <g filter="url(#mesh-blur)">
+    <circle class="orb-a" cx="210" cy="115" r="190" fill="url(#orb-indigo)" />
+    <circle class="orb-b" cx="685" cy="305" r="210" fill="url(#orb-cyan)" />
+    <circle class="orb-c" cx="530" cy="105" r="145" fill="url(#orb-violet)" />
+  </g>
+
+  <!-- Glass Card Interior -->
+  <g clip-path="url(#card-clip)">
+    <!-- Frosted Glass Fill -->
+    <rect x="40" y="32" width="800" height="356" rx="22" fill="url(#glass-surface)" />
+
+    <!-- Subtle Coordinate Micro-Ticks -->
+    <g stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1">
+      <line x1="88" y1="68" x2="96" y2="68" />
+      <line x1="88" y1="68" x2="88" y2="76" />
+      <line x1="792" y1="352" x2="784" y2="352" />
+      <line x1="792" y1="352" x2="792" y2="344" />
+    </g>
+
+    <!-- Quiet Signal Waveform Accent (Top Right) -->
+    <path
+      class="signal-wave"
+      d="M 620 84 C 645 84, 650 68, 668 68 C 686 68, 692 98, 710 98 C 728 98, 734 76, 752 76 C 768 76, 774 84, 792 84"
+      stroke="#38bdf8"
+      stroke-width="1.25"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Animated Specular Refraction Sweep -->
+    <rect class="sweep" x="0" y="32" width="220" height="356" fill="url(#sweep-grad)" />
+  </g>
+
+  <!-- 1px Glass Rim Border -->
+  <rect x="40" y="32" width="800" height="356" rx="22" stroke="url(#glass-rim)" stroke-width="1" />
+
+  <!-- Top Editorial Metadata -->
+  <circle class="pulse-dot" cx="94" cy="84" r="3.5" fill="#38bdf8" />
+  <text x="108" y="88" class="mono" font-size="11" letter-spacing="1.8" fill="#94a3b8">
+    HANOI · 21.0285° N, 105.8542° E
+  </text>
+  <text x="792" y="114" text-anchor="end" class="mono" font-size="11.5" letter-spacing="0.8" fill="#64748b">
+    @tinhBa180906
+  </text>
+
+  <!-- Primary Identity -->
+  <text x="88" y="176" class="sans" font-size="44" font-weight="600" letter-spacing="-0.8" fill="#f8fafc">
+    Khuất Bá Tình
+  </text>
+  <text x="90" y="208" class="mono" font-size="13.5" letter-spacing="1.4" fill="#38bdf8">
+    SOFTWARE ENGINEERING
+  </text>
+
+  <!-- Ethos Statement -->
+  <text x="88" y="248" class="sans" font-size="15.5" font-weight="400" fill="#cbd5e1" opacity="0.88">
+    Giao điểm giữa kỹ thuật hệ thống sắc bén và thẩm mỹ giao diện tinh tế.
+  </text>
+
+  <!-- Hairline Glass Divider -->
+  <line x1="88" y1="286" x2="792" y2="286" stroke="url(#divider-grad)" stroke-width="1" />
+
+  <!-- Minimalist Core Triad -->
+  <text x="88" y="322" class="mono" font-size="10" letter-spacing="2" fill="#64748b">
+    SYSTEMS
+  </text>
+  <text x="88" y="344" class="mono" font-size="13.5" fill="#e2e8f0">
+    Rust · Win32
+  </text>
+
+  <text x="342" y="322" class="mono" font-size="10" letter-spacing="2" fill="#64748b">
+    WEB
+  </text>
+  <text x="342" y="344" class="mono" font-size="13.5" fill="#e2e8f0">
+    TypeScript · React · Java
+  </text>
+
+  <text x="668" y="322" class="mono" font-size="10" letter-spacing="2" fill="#64748b">
+    EMBEDDED
+  </text>
+  <text x="668" y="344" class="mono" font-size="13.5" fill="#e2e8f0">
+    ESP32 · IoT
+  </text>
+</svg>
