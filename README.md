@@ -3,9 +3,9 @@
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/card-light.svg" />
-  <img src="./assets/card-dark.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img src="./assets/hero.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" />
 </picture>
 
 <br /><br />

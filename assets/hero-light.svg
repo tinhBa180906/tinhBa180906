@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="100%" fill="none">
+  <defs>
+    <!-- Ambient Volumetric Glows (Light Mode) -->
+    <radialGradient id="glow-indigo-l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#c7d2fe" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-cyan-l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-violet-l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Main Card Glass Surface -->
+    <linearGradient id="card-glass-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.60" />
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.52" />
+    </linearGradient>
+
+    <!-- Beveled 3D Rim Stroke -->
+    <linearGradient id="bevel-rim-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14" />
+      <stop offset="35%" stop-color="#0284c7" stop-opacity="0.28" />
+      <stop offset="75%" stop-color="#6366f1" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.08" />
+    </linearGradient>
+
+    <!-- Micro Glass Chamber Fill & Rim -->
+    <linearGradient id="chamber-fill-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="chamber-rim-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.12" />
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.10" />
+    </linearGradient>
+
+    <!-- Deep Slate Name Gradient -->
+    <linearGradient id="name-slate-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="60%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Specular Light Sweep -->
+    <linearGradient id="sheen-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- 3D Isometric Prism Gradients (Light Mode) -->
+    <linearGradient id="prism-top-1-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.18" />
+    </linearGradient>
+    <linearGradient id="prism-top-2-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.24" />
+    </linearGradient>
+    <linearGradient id="prism-top-3-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="prism-side-l-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#4338ca" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="prism-side-r-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="prism-rim-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="orbit-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.80" />
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.50" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.20" />
+    </linearGradient>
+    <radialGradient id="core-bloom-l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.65" />
+      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="dot-matrix-l" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.85" fill="#475569" fill-opacity="0.16" />
+    </pattern>
+    <radialGradient id="dot-mask-grad-l" cx="58%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="dot-mask-l">
+      <rect x="24" y="20" width="852" height="340" fill="url(#dot-mask-grad-l)" />
+    </mask>
+
+    <filter id="mesh-blur-l" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+    <filter id="prism-shadow-l" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <filter id="glass-grain-l" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="monoNoise" />
+    </filter>
+
+    <clipPath id="card-clip-l">
+      <rect x="24" y="20" width="852" height="340" rx="22" />
+    </clipPath>
+
+    <style>
+      .sans {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      .amb-1 { animation: drift1 10s ease-in-out infinite; transform-origin: 180px 110px; }
+      .amb-2 { animation: drift2 12s ease-in-out infinite; transform-origin: 705px 190px; }
+      .amb-3 { animation: drift3 11s ease-in-out infinite; transform-origin: 580px 290px; }
+      .float-1 { animation: floatY 6.8s ease-in-out infinite; }
+      .float-2 { animation: floatY 6.8s ease-in-out -2.1s infinite; }
+      .float-3 { animation: floatY 6.8s ease-in-out -4.2s infinite; }
+      .core-pulse { animation: coreBreath 4.5s ease-in-out infinite; transform-origin: 705px 176px; }
+      .orbit-flow { stroke-dasharray: 120 420; animation: orbitRun 7s linear infinite; }
+      .sheen { animation: sweepGlass 8.5s ease-in-out infinite; }
+      .radar-ring { animation: radarPulse 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; transform-origin: 70px 64px; }
+      .bokeh-1 { animation: bokehFloat 8s ease-in-out infinite; }
+      .bokeh-2 { animation: bokehFloat 10s ease-in-out -3s infinite; }
+      .bokeh-3 { animation: bokehFloat 9s ease-in-out -5s infinite; }
+      .bokeh-4 { animation: bokehFloat 11s ease-in-out -2s infinite; }
+
+      @keyframes drift1 {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(26px, 16px) scale(1.08); }
+      }
+      @keyframes drift2 {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(-22px, -14px) scale(1.1); }
+      }
+      @keyframes drift3 {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(18px, -18px) scale(1.06); }
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes coreBreath {
+        0%, 100% { transform: scale(0.95); opacity: 0.85; }
+        50% { transform: scale(1.08); opacity: 1; }
+      }
+      @keyframes orbitRun {
+        0% { stroke-dashoffset: 540; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes sweepGlass {
+        0%, 18% { transform: translateX(-320px) skewX(-24deg); opacity: 0; }
+        36% { opacity: 1; }
+        64%, 100% { transform: translateX(1040px) skewX(-24deg); opacity: 0; }
+      }
+      @keyframes radarPulse {
+        0% { transform: scale(1); opacity: 0.85; }
+        100% { transform: scale(3.4); opacity: 0; }
+      }
+      @keyframes bokehFloat {
+        0%, 100% { transform: translateY(0px); opacity: 0.3; }
+        50% { transform: translateY(-10px); opacity: 0.85; }
+      }
+    </style>
+  </defs>
+
+  <!-- Seamless GitHub Light Background -->
+  <rect width="900" height="380" fill="#ffffff" />
+
+  <!-- Ambient Volumetric Glows -->
+  <g filter="url(#mesh-blur-l)">
+    <circle class="amb-1" cx="170" cy="105" r="185" fill="url(#glow-indigo-l)" />
+    <circle class="amb-2" cx="705" cy="185" r="200" fill="url(#glow-cyan-l)" />
+    <circle class="amb-3" cx="595" cy="285" r="145" fill="url(#glow-violet-l)" />
+  </g>
+
+  <!-- Main Glass Card Interior -->
+  <g clip-path="url(#card-clip-l)">
+    <rect x="24" y="20" width="852" height="340" rx="22" fill="url(#card-glass-l)" />
+    <rect x="24" y="20" width="852" height="340" fill="url(#dot-matrix-l)" mask="url(#dot-mask-l)" />
+    <rect x="24" y="20" width="852" height="340" filter="url(#glass-grain-l)" opacity="0.025" />
+
+    <circle class="bokeh-1" cx="592" cy="86" r="1.8" fill="#0284c7" />
+    <circle class="bokeh-2" cx="818" cy="102" r="1.5" fill="#9333ea" />
+    <circle class="bokeh-3" cx="614" cy="294" r="2.0" fill="#4f46e5" />
+    <circle class="bokeh-4" cx="806" cy="278" r="1.4" fill="#0284c7" />
+
+    <rect class="sheen" x="0" y="20" width="210" height="340" fill="url(#sheen-grad-l)" />
+  </g>
+
+  <!-- Beveled 3D Card Rim -->
+  <rect x="24" y="20" width="852" height="340" rx="22" stroke="url(#bevel-rim-l)" stroke-width="1.2" />
+  <rect x="25.2" y="21.2" width="849.6" height="337.6" rx="20.8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.8" />
+
+  <!-- 3D Sculptural Centerpiece -->
+  <g id="sculptural-prism-l">
+    <ellipse cx="705" cy="294" rx="92" ry="16" fill="#0284c7" fill-opacity="0.16" filter="url(#prism-shadow-l)" />
+    <ellipse cx="705" cy="294" rx="56" ry="9" fill="#6366f1" fill-opacity="0.18" filter="url(#prism-shadow-l)" />
+
+    <g transform="rotate(26 705 186)">
+      <ellipse cx="705" cy="186" rx="116" ry="38" stroke="#6366f1" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 6" />
+    </g>
+
+    <g class="float-1">
+      <polygon points="625,228 705,264 705,276 625,240" fill="url(#prism-side-l-l)" />
+      <polygon points="705,264 785,228 785,240 705,276" fill="url(#prism-side-r-l)" />
+      <polygon points="705,192 785,228 705,264 625,228" fill="url(#prism-top-1-l)" stroke="url(#prism-rim-l)" stroke-width="1" />
+      <polyline points="625,228 705,192 785,228" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.1" fill="none" />
+    </g>
+
+    <g class="core-pulse">
+      <circle cx="705" cy="176" r="38" fill="url(#core-bloom-l)" />
+      <polygon points="705,152 726,176 705,200 684,176" fill="#38bdf8" fill-opacity="0.72" />
+      <polygon points="705,158 720,176 705,194 690,176" fill="#ffffff" fill-opacity="0.95" />
+    </g>
+
+    <g class="float-2">
+      <polygon points="633,174 705,206 705,217 633,185" fill="url(#prism-side-l-l)" />
+      <polygon points="705,206 777,174 777,185 705,217" fill="url(#prism-side-r-l)" />
+      <polygon points="705,142 777,174 705,206 633,174" fill="url(#prism-top-2-l)" stroke="url(#prism-rim-l)" stroke-width="1.1" />
+      <polyline points="633,174 705,142 777,174" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.2" fill="none" />
+    </g>
+
+    <g class="float-3">
+      <polygon points="649,118 705,143 705,152 649,127" fill="url(#prism-side-l-l)" />
+      <polygon points="705,143 761,118 761,127 705,152" fill="url(#prism-side-r-l)" />
+      <polygon points="705,93 761,118 705,143 649,118" fill="url(#prism-top-3-l)" stroke="url(#prism-rim-l)" stroke-width="1.2" />
+      <polyline points="649,118 705,93 761,118" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.3" fill="none" />
+      <polygon points="705,68 714,78 705,88 696,78" fill="#38bdf8" fill-opacity="0.7" stroke="#ffffff" stroke-opacity="0.95" stroke-width="0.8" />
+    </g>
+
+    <g transform="rotate(-21 705 186)">
+      <ellipse cx="705" cy="186" rx="124" ry="42" stroke="#0284c7" stroke-opacity="0.22" stroke-width="1" />
+      <ellipse class="orbit-flow" cx="705" cy="186" rx="124" ry="42" stroke="url(#orbit-grad-l)" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Editorial Typography & Micro Glass Chambers -->
+  <circle class="radar-ring" cx="70" cy="64" r="3.5" stroke="#0284c7" stroke-width="1.2" fill="none" />
+  <circle cx="70" cy="64" r="3.5" fill="#0284c7" />
+  <text x="86" y="68" class="mono" font-size="11.5" font-weight="500" letter-spacing="1.6" fill="#475569">
+    HANOI · 21.0285° N, 105.8542° E
+  </text>
+
+  <text x="64" y="138" class="sans" font-size="45" font-weight="700" letter-spacing="-0.8" fill="url(#name-slate-l)">
+    Khuất Bá Tình
+  </text>
+
+  <text x="66" y="170" class="mono" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#0284c7">
+    SOFTWARE ENGINEERING · @tinhBa180906
+  </text>
+
+  <text x="64" y="212" class="sans" font-size="14.5" font-weight="400" fill="#334155">
+    Giao điểm giữa kỹ thuật hệ thống sắc bén và thẩm mỹ giao diện tinh tế.
+  </text>
+
+  <g>
+    <rect x="64" y="256" width="136" height="68" rx="12" fill="url(#chamber-fill-l)" stroke="url(#chamber-rim-l)" stroke-width="1" />
+    <circle cx="80" cy="277" r="2.5" fill="#0284c7" />
+    <text x="90" y="281" class="mono" font-size="11" font-weight="600" letter-spacing="1.5" fill="#64748b">
+      SYSTEMS
+    </text>
+    <text x="78" y="306" class="mono" font-size="13" font-weight="600" fill="#0f172a">
+      Rust · Win32
+    </text>
+  </g>
+
+  <g>
+    <rect x="212" y="256" width="196" height="68" rx="12" fill="url(#chamber-fill-l)" stroke="url(#chamber-rim-l)" stroke-width="1" />
+    <circle cx="228" cy="277" r="2.5" fill="#4f46e5" />
+    <text x="238" y="281" class="mono" font-size="11" font-weight="600" letter-spacing="1.5" fill="#64748b">
+      WEB
+    </text>
+    <text x="226" y="306" class="mono" font-size="13" font-weight="600" fill="#0f172a">
+      TypeScript · React · Java
+    </text>
+  </g>
+
+  <g>
+    <rect x="420" y="256" width="132" height="68" rx="12" fill="url(#chamber-fill-l)" stroke="url(#chamber-rim-l)" stroke-width="1" />
+    <circle cx="436" cy="277" r="2.5" fill="#9333ea" />
+    <text x="446" y="281" class="mono" font-size="11" font-weight="600" letter-spacing="1.5" fill="#64748b">
+      EMBEDDED
+    </text>
+    <text x="434" y="306" class="mono" font-size="13" font-weight="600" fill="#0f172a">
+      ESP32 · IoT
+    </text>
+  </g>
+</svg>
