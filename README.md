@@ -8,7 +8,7 @@
   <img src="./assets/hero.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" />
 </picture>
 
-<br /><br />
+<br />
 
 <p>
   <a href="https://github.com/tinhBa180906"><img src="./assets/link-github.svg" alt="GitHub" /></a>
