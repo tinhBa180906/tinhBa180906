@@ -1,30 +1,24 @@
 <div align="center">
-
-<img src="./assets/hero.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" />
-
-<br />
-
-<img src="./assets/telemetry.svg" width="100%" alt="GitHub Telemetry" />
-
+  <img src="assets/hero.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" /><br/>
+  <img src="assets/telemetry.svg" width="100%" alt="GitHub Telemetry" />
 </div>
 
-### `03 // REPOSITORIES`
-
 <!-- REPOS:START -->
-| REPOSITORY | DESCRIPTION | LANG | STARS |
-| :--- | :--- | :--- | ---: |
-| [GlassIslandMusic](https://github.com/tinhBa180906/GlassIslandMusic) | Desktop music player app that uses the engines of YouTube Music, Spotify, and SoundCloud. | Rust | 0 |
-| [VibeRoom](https://github.com/tinhBa180906/VibeRoom) | Social Music-Listening Platform and Online Relaxation Space | TypeScript | 0 |
-| [AeroWall](https://github.com/tinhBa180906/AeroWall) | Rust Live Weather Desktop Wallpaper | Rust | 0 |
-| [UniversalEdgeDrawer](https://github.com/tinhBa180906/UniversalEdgeDrawer) | — | Rust | 0 |
-| [netprism](https://github.com/tinhBa180906/netprism) | — | Python | 0 |
-| [AirBridge](https://github.com/tinhBa180906/AirBridge) | Live Image Transmission System via LAN & iOS–Desktop Notification Synchronization | Rust | 0 |
+<div align="center">
+  <img src="assets/repos-header.svg" width="100%" alt="03 // REPOSITORIES" /><br/>
+  <a href="https://github.com/tinhBa180906/GlassIslandMusic"><img src="assets/repo-0.svg" width="100%" alt="GlassIslandMusic" /></a><br/>
+  <a href="https://github.com/tinhBa180906/VibeRoom"><img src="assets/repo-1.svg" width="100%" alt="VibeRoom" /></a><br/>
+  <a href="https://github.com/tinhBa180906/AeroWall"><img src="assets/repo-2.svg" width="100%" alt="AeroWall" /></a><br/>
+  <a href="https://github.com/tinhBa180906/UniversalEdgeDrawer"><img src="assets/repo-3.svg" width="100%" alt="UniversalEdgeDrawer" /></a><br/>
+  <a href="https://github.com/tinhBa180906/netprism"><img src="assets/repo-4.svg" width="100%" alt="netprism" /></a><br/>
+  <a href="https://github.com/tinhBa180906/AirBridge"><img src="assets/repo-5.svg" width="100%" alt="AirBridge" /></a><br/>
+</div>
 <!-- REPOS:END -->
 
----
+<br/>
 
 <div align="center">
-
-[GitHub](https://github.com/tinhBa180906) &nbsp;·&nbsp; [Email: khuatbatinh18092006@gmail.com](mailto:khuatbatinh18092006@gmail.com)
-
+  <a href="https://github.com/tinhBa180906"><img src="assets/footer-github.svg" alt="GitHub" /></a>
+  &nbsp;&nbsp;
+  <a href="mailto:khuatbatinh18092006@gmail.com"><img src="assets/footer-email.svg" alt="Email" /></a>
 </div>

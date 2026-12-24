@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 32" width="308" height="32" fill="none">
+  <defs>
+    <style>
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="308" height="32" fill="#0d1117" />
+  <rect x="0.5" y="0.5" width="307" height="31" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="154" y="20" text-anchor="middle" class="mono" font-size="11.5" letter-spacing="1" fill="#c9d1d9">[ EMAIL: khuatbatinh18092006@gmail.com ]</text>
+</svg>
