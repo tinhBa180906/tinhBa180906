@@ -8,15 +8,19 @@ const ASSETS_DIR = path.join(ROOT, 'assets');
 const README_PATH = path.join(ROOT, 'README.md');
 
 const USERNAME = 'tinhBa180906';
+const EMAIL = 'khuatbatinh18092006@gmail.com';
 const MONO_FONT =
   '"JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
 
 const COLORS = {
   bg: '#0d1117',
   fg: '#f0f6fc',
+  text: '#c9d1d9',
   muted: '#8b949e',
-  border: '#30363d',
+  subtle: '#6e7681',
   dim: '#484f58',
+  border: '#30363d',
+  rowBorder: '#21262d',
   track: '#21262d',
 };
 
@@ -29,8 +33,38 @@ function escapeXml(str = '') {
     .replace(/'/g, '&apos;');
 }
 
-function escapeMdCell(str = '') {
-  return String(str).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
+function wrapText(text, maxChars = 54, maxLines = 2) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const words = clean.split(' ');
+  const lines = [];
+  let current = '';
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxChars) {
+      current = candidate;
+    } else {
+      if (current) lines.push(current);
+      if (lines.length === maxLines) {
+        const last = lines[maxLines - 1];
+        lines[maxLines - 1] =
+          last.length > maxChars - 1 ? `${last.slice(0, maxChars - 1).trimEnd()}…` : `${last}…`;
+        return lines;
+      }
+      current = word.length > maxChars ? `${word.slice(0, maxChars - 1)}…` : word;
+    }
+  }
+  if (current) {
+    if (lines.length < maxLines) {
+      lines.push(current);
+    } else {
+      const last = lines[maxLines - 1];
+      lines[maxLines - 1] =
+        last.length > maxChars - 1 ? `${last.slice(0, maxChars - 1).trimEnd()}…` : `${last}…`;
+    }
+  }
+  return lines;
 }
 
 // Deterministic PRNG (Mulberry32) so procedural art is stable across builds
@@ -57,11 +91,14 @@ function buildHeaders(token) {
 
 async function fetchGraphQL(token) {
   const query = `
-    query($login: String!) {
+    query($login: String!, $cursor: String) {
       user(login: $login) {
         contributionsCollection {
           totalCommitContributions
           restrictedContributionsCount
+        }
+        starredRepositories {
+          totalCount
         }
         pinnedItems(first: 6, types: REPOSITORY) {
           nodes {
@@ -78,12 +115,17 @@ async function fetchGraphQL(token) {
         }
         repositories(
           first: 100
+          after: $cursor
           ownerAffiliations: OWNER
           isFork: false
           privacy: PUBLIC
           orderBy: { field: UPDATED_AT, direction: DESC }
         ) {
           totalCount
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
           nodes {
             name
             url
@@ -104,33 +146,44 @@ async function fetchGraphQL(token) {
     }
   `;
 
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {
-      ...buildHeaders(token),
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ query, variables: { login: USERNAME } }),
-  });
+  let cursor = null;
+  let hasNextPage = true;
+  let userMeta = null;
+  const ownerRepos = [];
 
-  if (!res.ok) {
-    throw new Error(`GraphQL HTTP ${res.status}`);
-  }
-  const json = await res.json();
-  if (json.errors || !json.data?.user) {
-    throw new Error(`GraphQL error: ${JSON.stringify(json.errors || 'missing user')}`);
+  while (hasNextPage) {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        ...buildHeaders(token),
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, variables: { login: USERNAME, cursor } }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`GraphQL HTTP ${res.status}`);
+    }
+    const json = await res.json();
+    if (json.errors || !json.data?.user) {
+      throw new Error(`GraphQL error: ${JSON.stringify(json.errors || 'missing user')}`);
+    }
+
+    const user = json.data.user;
+    if (!userMeta) userMeta = user;
+    ownerRepos.push(...(user.repositories?.nodes || []));
+    hasNextPage = Boolean(user.repositories?.pageInfo?.hasNextPage);
+    cursor = user.repositories?.pageInfo?.endCursor || null;
   }
 
-  const user = json.data.user;
   const totalCommits =
-    (user.contributionsCollection?.totalCommitContributions || 0) +
-    (user.contributionsCollection?.restrictedContributionsCount || 0);
-
-  const ownerRepos = user.repositories?.nodes || [];
-  const publicRepos = user.repositories?.totalCount ?? ownerRepos.length;
+    (userMeta.contributionsCollection?.totalCommitContributions || 0) +
+    (userMeta.contributionsCollection?.restrictedContributionsCount || 0);
+  const starredCount = userMeta.starredRepositories?.totalCount || 0;
+  const publicRepos = userMeta.repositories?.totalCount ?? ownerRepos.length;
   const totalStars = ownerRepos.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
 
-  // Aggregate language bytes across non-fork repos (skip profile repo)
+  // Aggregate exact language bytes across all non-fork repos (skip profile repo)
   const langBytes = new Map();
   for (const repo of ownerRepos) {
     if (repo.name.toLowerCase() === USERNAME.toLowerCase() || repo.isEmpty) continue;
@@ -141,8 +194,7 @@ async function fetchGraphQL(token) {
     }
   }
 
-  // Pinned repos first, then top non-fork public repos up to 6
-  const pinned = (user.pinnedItems?.nodes || []).filter(
+  const pinned = (userMeta.pinnedItems?.nodes || []).filter(
     (r) => r && !r.isFork && r.name.toLowerCase() !== USERNAME.toLowerCase()
   );
   const seen = new Set(pinned.map((r) => r.name));
@@ -159,31 +211,53 @@ async function fetchGraphQL(token) {
     updatedAt: r.updatedAt,
   }));
 
-  return { totalCommits, publicRepos, totalStars, langBytes, repositories };
+  return { totalCommits, publicRepos, totalStars, starredCount, langBytes, repositories };
 }
 
 async function fetchRestFallback(token) {
   const headers = buildHeaders(token);
 
-  const [userRes, reposRes, commitsRes] = await Promise.all([
+  const [userRes, commitsRes, starredRes] = await Promise.all([
     fetch(`https://api.github.com/users/${USERNAME}`, { headers }),
-    fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner&sort=updated`, {
-      headers,
-    }),
     fetch(`https://api.github.com/search/commits?q=author:${USERNAME}`, { headers }),
+    fetch(`https://api.github.com/users/${USERNAME}/starred?per_page=1`, { headers }),
   ]);
 
   if (!userRes.ok) throw new Error(`REST user HTTP ${userRes.status}`);
-  if (!reposRes.ok) throw new Error(`REST repos HTTP ${reposRes.status}`);
-
   const user = await userRes.json();
-  const allRepos = await reposRes.json();
-  const ownerRepos = allRepos.filter((r) => !r.fork);
 
+  // Paginate all owner repos
+  const allRepos = [];
+  let page = 1;
+  while (true) {
+    const reposRes = await fetch(
+      `https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner&sort=updated&page=${page}`,
+      { headers }
+    );
+    if (!reposRes.ok) throw new Error(`REST repos HTTP ${reposRes.status}`);
+    const batch = await reposRes.json();
+    allRepos.push(...batch);
+    if (batch.length < 100) break;
+    page += 1;
+  }
+
+  const ownerRepos = allRepos.filter((r) => !r.fork);
   let totalCommits = 0;
   if (commitsRes.ok) {
     const commitsJson = await commitsRes.json();
     totalCommits = commitsJson.total_count || 0;
+  }
+
+  let starredCount = 0;
+  if (starredRes.ok) {
+    const linkHeader = starredRes.headers.get('link') || '';
+    const lastMatch = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/i);
+    if (lastMatch) {
+      starredCount = Number(lastMatch[1]);
+    } else {
+      const starredArr = await starredRes.json();
+      starredCount = Array.isArray(starredArr) ? starredArr.length : 0;
+    }
   }
 
   const publicRepos = user.public_repos ?? ownerRepos.length;
@@ -225,10 +299,89 @@ async function fetchRestFallback(token) {
       updatedAt: r.updated_at,
     }));
 
-  return { totalCommits, publicRepos, totalStars, langBytes, repositories };
+  return { totalCommits, publicRepos, totalStars, starredCount, langBytes, repositories };
 }
 
-function computeLanguagePercentages(langBytes, maxCount = 7) {
+function stripHtml(html = '') {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function fetchPublicHtmlFallback() {
+  const headers = { 'User-Agent': 'Mozilla/5.0' };
+  const [profileHtml, contribHtml, reposHtml, starsHtml] = await Promise.all([
+    fetch(`https://github.com/${USERNAME}`, { headers }).then((r) => r.text()),
+    fetch(`https://github.com/users/${USERNAME}/contributions`, { headers }).then((r) => r.text()),
+    fetch(`https://github.com/${USERNAME}?tab=repositories`, { headers }).then((r) => r.text()),
+    fetch(`https://github.com/${USERNAME}?tab=stars`, { headers }).then((r) => r.text()),
+  ]);
+
+  const contribMatch = contribHtml.match(/([\d,]+)\s+contributions?\s+in the last year/i);
+  const totalCommits = contribMatch ? Number(contribMatch[1].replace(/,/g, '')) : 0;
+  const starredCount = [...starsHtml.matchAll(/<h3[^>]*>[\s\S]*?<a[^>]*href="\/[^"]+"/gi)].length;
+
+  const repoCountMatch = reposHtml.match(/Repositories[\s\S]{0,120}?class="Counter"[^>]*>([\d,]+)</i);
+  const blocks = reposHtml.split(/<li[^>]*itemprop="owns"[^>]*>/i).slice(1);
+
+  const parsedRepos = [];
+  for (const block of blocks) {
+    const nameMatch = block.match(/itemprop="name codeRepository"[^>]*>\s*([^<\s]+)/i);
+    if (!nameMatch) continue;
+    const name = nameMatch[1].trim();
+    const isFork = /Forked from/i.test(block);
+    const descMatch = block.match(/itemprop="description"[^>]*>([\s\S]*?)<\/p>/i);
+    const langMatch = block.match(/itemprop="programmingLanguage"[^>]*>([^<]+)</i);
+    const starMatch = block.match(/href="\/[^"]+\/stargazers"[^>]*>[\s\S]*?<\/svg>\s*([\d,]+)/i);
+    const timeMatch = block.match(/datetime="([^"]+)"/i);
+
+    parsedRepos.push({
+      name,
+      url: `https://github.com/${USERNAME}/${name}`,
+      description: descMatch ? stripHtml(descMatch[1]) : '',
+      language: langMatch ? langMatch[1].trim() : '—',
+      stars: starMatch ? Number(starMatch[1].replace(/,/g, '')) : 0,
+      updatedAt: timeMatch ? timeMatch[1] : '',
+      isFork,
+    });
+  }
+
+  const nonForkRepos = parsedRepos.filter((r) => !r.isFork);
+  const publicRepos = repoCountMatch
+    ? Number(repoCountMatch[1].replace(/,/g, ''))
+    : nonForkRepos.length;
+  const totalStars = nonForkRepos.reduce((sum, r) => sum + r.stars, 0);
+
+  const pinnedNames = [...profileHtml.matchAll(/class="repo"[^>]*>\s*([^<\s]+)/g)].map((m) =>
+    m[1].trim()
+  );
+  const pinnedSet = new Set(pinnedNames);
+  const codeRepos = nonForkRepos.filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase());
+
+  // Without API token, fall back to primary language count as approximate weights
+  const langBytes = new Map();
+  for (const r of codeRepos) {
+    if (r.language && r.language !== '—') {
+      langBytes.set(r.language, (langBytes.get(r.language) || 0) + 1);
+    }
+  }
+
+  const pinned = codeRepos.filter((r) => pinnedSet.has(r.name));
+  const rest = codeRepos
+    .filter((r) => !pinnedSet.has(r.name))
+    .sort((a, b) => (b.stars - a.stars) || b.updatedAt.localeCompare(a.updatedAt));
+  const repositories = [...pinned, ...rest].slice(0, 6);
+
+  return { totalCommits, publicRepos, totalStars, starredCount, langBytes, repositories };
+}
+
+function computeLanguagePercentages(langBytes, maxCount = 6) {
   const sorted = [...langBytes.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, maxCount);
@@ -240,7 +393,7 @@ function computeLanguagePercentages(langBytes, maxCount = 7) {
   const raw = sorted.map(([name, bytes]) => {
     const exact = (bytes / total) * 100;
     const tenths = Math.floor(exact * 10);
-    return { name, tenths, remainder: exact * 10 - tenths };
+    return { name, bytes, tenths, remainder: exact * 10 - tenths };
   });
 
   let remaining = 1000 - raw.reduce((sum, item) => sum + item.tenths, 0);
@@ -251,6 +404,7 @@ function computeLanguagePercentages(langBytes, maxCount = 7) {
 
   return raw.map((item) => ({
     name: item.name,
+    bytes: item.bytes,
     percent: Number((item.tenths / 10).toFixed(1)),
   }));
 }
@@ -264,7 +418,6 @@ function generateDotMatrixMountains() {
   const stepX = 5;
   const stepY = 5;
 
-  // 4 layered mountain ridge functions (far to near)
   const layers = [
     {
       color: COLORS.border,
@@ -310,7 +463,6 @@ function generateDotMatrixMountains() {
 
   const dots = [];
 
-  // Sparse sky coordinates
   for (let x = xStart; x <= xEnd; x += 15) {
     for (let y = yTop; y < 120; y += 15) {
       if (rng() < 0.06) {
@@ -321,14 +473,12 @@ function generateDotMatrixMountains() {
     }
   }
 
-  // Render fine-grain dot matrix from front-most layer visibility check
   for (let x = xStart; x <= xEnd; x += stepX) {
     const t = (x - xStart) / (xEnd - xStart);
     const edgeFade = Math.min(1, Math.min(t * 7, (1 - t) * 7));
     const ridgeYs = layers.map((l) => l.ridge(t));
 
     for (let y = yTop; y <= yBottom; y += stepY) {
-      // Find topmost layer that contains this y
       let ownerIdx = -1;
       for (let i = layers.length - 1; i >= 0; i--) {
         if (y >= ridgeYs[i]) {
@@ -344,7 +494,6 @@ function generateDotMatrixMountains() {
       if (depth > maxMistDepth) continue;
 
       const normDepth = depth / maxMistDepth;
-      // Crest is dense and crisp; lower slopes dissolve into #0d1117 mist
       const density = (1 - normDepth) * (1 - normDepth * 0.45) * edgeFade;
       if (rng() > density * 0.92) continue;
 
@@ -404,21 +553,22 @@ function renderHeroSvg() {
 `;
 }
 
-function renderTelemetrySvg({ totalCommits, publicRepos, totalStars, languages }) {
-  const rowHeight = 28;
-  const listHeight = Math.max(4, languages.length) * rowHeight;
-  const height = Math.max(228, 96 + listHeight + 24);
-
+function renderTelemetrySvg({ totalCommits, publicRepos, totalStars, starredCount, languages }) {
   const metrics = [
     ['COMMITS', totalCommits.toLocaleString('en-US')],
     ['REPOSITORIES', String(publicRepos)],
-    ['STARS', totalStars.toLocaleString('en-US')],
+    [totalStars > 0 ? 'STARS' : 'STARS (RECV)', totalStars.toLocaleString('en-US')],
+    ['STARRED', starredCount.toLocaleString('en-US')],
     ['LOCATION', 'Hanoi, VN'],
   ];
 
+  const rowHeight = 28;
+  const maxRows = Math.max(metrics.length, languages.length || 1);
+  const height = Math.max(256, 96 + maxRows * rowHeight + 22);
+
   const metricsXml = metrics
     .map(([label, val], idx) => {
-      const y = 104 + idx * 32;
+      const y = 104 + idx * 30;
       return `
   <text x="40" y="${y}" class="mono" font-size="12" fill="${COLORS.muted}">${escapeXml(label)}</text>
   <text x="312" y="${y}" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="${COLORS.fg}">${escapeXml(val)}</text>`;
@@ -461,19 +611,14 @@ function renderTelemetrySvg({ totalCommits, publicRepos, totalStars, languages }
 
   <rect width="900" height="${height}" fill="${COLORS.bg}" />
 
-  <!-- Top & Bottom Hairline Rules -->
   <line x1="40" y1="16" x2="860" y2="16" stroke="${COLORS.border}" stroke-width="1" stroke-dasharray="3 4" />
   <line x1="40" y1="${height - 16}" x2="860" y2="${height - 16}" stroke="${COLORS.border}" stroke-width="1" stroke-dasharray="3 4" />
-
-  <!-- Vertical Column Divider -->
   <line x1="344" y1="32" x2="344" y2="${height - 32}" stroke="${COLORS.border}" stroke-width="1" stroke-dasharray="3 4" />
 
-  <!-- 01 // METRICS -->
   <text x="40" y="52" class="mono" font-size="11.5" font-weight="600" letter-spacing="2" fill="${COLORS.muted}">01 // METRICS</text>
   <line x1="40" y1="66" x2="312" y2="66" stroke="${COLORS.border}" stroke-width="1" />
   ${metricsXml}
 
-  <!-- 02 // LANGUAGES -->
   <text x="376" y="52" class="mono" font-size="11.5" font-weight="600" letter-spacing="2" fill="${COLORS.muted}">02 // LANGUAGES</text>
   <line x1="376" y1="66" x2="860" y2="66" stroke="${COLORS.border}" stroke-width="1" />
   ${langsXml}
@@ -481,150 +626,114 @@ function renderTelemetrySvg({ totalCommits, publicRepos, totalStars, languages }
 `;
 }
 
-function renderReposMarkdown(repositories) {
-  const header = [
-    '| REPOSITORY | DESCRIPTION | LANG | STARS |',
-    '| :--- | :--- | :--- | ---: |',
-  ];
+function renderReposHeaderSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 72" width="100%" fill="none">
+  <defs>
+    <style>
+      .mono { font-family: ${MONO_FONT}; }
+    </style>
+  </defs>
 
-  const rows = repositories.map((repo) => {
-    const nameLink = `[${escapeMdCell(repo.name)}](${repo.url})`;
-    const desc = repo.description ? escapeMdCell(repo.description) : '—';
-    const lang = escapeMdCell(repo.language || '—');
-    return `| ${nameLink} | ${desc} | ${lang} | ${repo.stars} |`;
-  });
+  <rect width="900" height="72" fill="${COLORS.bg}" />
 
-  return [...header, ...rows].join('\n');
+  <text x="40" y="28" class="mono" font-size="11.5" font-weight="600" letter-spacing="2" fill="${COLORS.muted}">03 // REPOSITORIES</text>
+  <line x1="40" y1="40" x2="860" y2="40" stroke="${COLORS.border}" stroke-width="1" />
+
+  <text x="40" y="58" class="mono" font-size="10.5" letter-spacing="1.4" fill="${COLORS.subtle}">REPOSITORY</text>
+  <text x="260" y="58" class="mono" font-size="10.5" letter-spacing="1.4" fill="${COLORS.subtle}">DESCRIPTION</text>
+  <text x="700" y="58" class="mono" font-size="10.5" letter-spacing="1.4" fill="${COLORS.subtle}">LANG</text>
+  <text x="860" y="58" text-anchor="end" class="mono" font-size="10.5" letter-spacing="1.4" fill="${COLORS.subtle}">STARS</text>
+
+  <line x1="40" y1="69" x2="860" y2="69" stroke="${COLORS.border}" stroke-width="1" stroke-dasharray="3 4" />
+</svg>
+`;
+}
+
+function renderRepoRowSvg(repo) {
+  const lines = wrapText(repo.description, 52, 2);
+  const isTwoLines = lines.length > 1;
+  const height = isTwoLines ? 64 : 50;
+  const baseY = isTwoLines ? 26 : 29;
+
+  const repoName = repo.name.length > 24 ? `${repo.name.slice(0, 23)}…` : repo.name;
+  const descXml =
+    lines.length === 0
+      ? `<text x="260" y="${baseY}" class="mono" font-size="12" fill="${COLORS.dim}">no description</text>`
+      : lines
+          .map(
+            (line, i) =>
+              `<text x="260" y="${baseY + i * 18}" class="mono" font-size="12" fill="${COLORS.muted}">${escapeXml(line)}</text>`
+          )
+          .join('\n  ');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 ${height}" width="100%" fill="none">
+  <defs>
+    <style>
+      .mono { font-family: ${MONO_FONT}; }
+    </style>
+  </defs>
+
+  <rect width="900" height="${height}" fill="${COLORS.bg}" />
+
+  <text x="40" y="${baseY}" class="mono" font-size="13" font-weight="600" fill="${COLORS.fg}">${escapeXml(repoName)}</text>
+  ${descXml}
+  <text x="700" y="${baseY}" class="mono" font-size="12" fill="${COLORS.text}">${escapeXml(repo.language || '—')}</text>
+  <text x="860" y="${baseY}" text-anchor="end" class="mono" font-size="12.5" fill="${COLORS.fg}">${escapeXml(String(repo.stars))}</text>
+
+  <line x1="40" y1="${height - 1}" x2="860" y2="${height - 1}" stroke="${COLORS.rowBorder}" stroke-width="1" stroke-dasharray="3 4" />
+</svg>
+`;
+}
+
+function renderFooterButtonSvg(label, width) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 32" width="${width}" height="32" fill="none">
+  <defs>
+    <style>
+      .mono { font-family: ${MONO_FONT}; }
+    </style>
+  </defs>
+
+  <rect width="${width}" height="32" fill="${COLORS.bg}" />
+  <rect x="0.5" y="0.5" width="${width - 1}" height="31" stroke="${COLORS.border}" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="${width / 2}" y="20" text-anchor="middle" class="mono" font-size="11.5" letter-spacing="1" fill="${COLORS.text}">${escapeXml(label)}</text>
+</svg>
+`;
+}
+
+function renderReposHtmlBlock(repositories) {
+  const rows = repositories
+    .map(
+      (repo, idx) =>
+        `  <a href="${repo.url}"><img src="assets/repo-${idx}.svg" width="100%" alt="${escapeXml(repo.name)}" /></a><br/>`
+    )
+    .join('\n');
+
+  return `<div align="center">
+  <img src="assets/repos-header.svg" width="100%" alt="03 // REPOSITORIES" /><br/>
+${rows}
+</div>`;
 }
 
 function renderReadme(repositories) {
-  const reposBlock = renderReposMarkdown(repositories);
+  const reposBlock = renderReposHtmlBlock(repositories);
 
   return `<div align="center">
-
-<img src="./assets/hero.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" />
-
-<br />
-
-<img src="./assets/telemetry.svg" width="100%" alt="GitHub Telemetry" />
-
+  <img src="assets/hero.svg" width="100%" alt="Khuất Bá Tình — Software Engineering" /><br/>
+  <img src="assets/telemetry.svg" width="100%" alt="GitHub Telemetry" />
 </div>
-
-### \`03 // REPOSITORIES\`
 
 <!-- REPOS:START -->
 ${reposBlock}
 <!-- REPOS:END -->
 
----
+<br/>
 
 <div align="center">
-
-[GitHub](https://github.com/${USERNAME}) &nbsp;·&nbsp; [Email: khuatbatinh18092006@gmail.com](mailto:khuatbatinh18092006@gmail.com)
-
+  <a href="https://github.com/${USERNAME}"><img src="assets/footer-github.svg" alt="GitHub" /></a>
+  &nbsp;&nbsp;
+  <a href="mailto:${EMAIL}"><img src="assets/footer-email.svg" alt="Email" /></a>
 </div>
 `;
-}
-
-function stripHtml(html = '') {
-  return html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-async function fetchPublicHtmlFallback() {
-  const headers = { 'User-Agent': 'Mozilla/5.0' };
-  const [profileHtml, contribHtml, reposHtml] = await Promise.all([
-    fetch(`https://github.com/${USERNAME}`, { headers }).then((r) => r.text()),
-    fetch(`https://github.com/users/${USERNAME}/contributions`, { headers }).then((r) => r.text()),
-    fetch(`https://github.com/${USERNAME}?tab=repositories`, { headers }).then((r) => r.text()),
-  ]);
-
-  const contribMatch = contribHtml.match(/([\d,]+)\s+contributions?\s+in the last year/i);
-  const totalCommits = contribMatch ? Number(contribMatch[1].replace(/,/g, '')) : 0;
-
-  const repoCountMatch = reposHtml.match(/Repositories[\s\S]{0,120}?class="Counter"[^>]*>([\d,]+)</i);
-  const blocks = reposHtml.split(/<li[^>]*itemprop="owns"[^>]*>/i).slice(1);
-
-  const parsedRepos = [];
-  for (const block of blocks) {
-    const nameMatch = block.match(/itemprop="name codeRepository"[^>]*>\s*([^<\s]+)/i);
-    if (!nameMatch) continue;
-    const name = nameMatch[1].trim();
-    const isFork = /Forked from/i.test(block);
-    const descMatch = block.match(/itemprop="description"[^>]*>([\s\S]*?)<\/p>/i);
-    const langMatch = block.match(/itemprop="programmingLanguage"[^>]*>([^<]+)</i);
-    const starMatch = block.match(/stargazers[^>]*>[\s\S]*?<\/svg>\s*([\d,]+)/i);
-    const timeMatch = block.match(/datetime="([^"]+)"/i);
-
-    parsedRepos.push({
-      name,
-      url: `https://github.com/${USERNAME}/${name}`,
-      description: descMatch ? stripHtml(descMatch[1]) : '',
-      language: langMatch ? langMatch[1].trim() : '—',
-      stars: starMatch ? Number(starMatch[1].replace(/,/g, '')) : 0,
-      updatedAt: timeMatch ? timeMatch[1] : '',
-      isFork,
-    });
-  }
-
-  const nonForkRepos = parsedRepos.filter((r) => !r.isFork);
-  const publicRepos = repoCountMatch
-    ? Number(repoCountMatch[1].replace(/,/g, ''))
-    : nonForkRepos.length;
-  const totalStars = nonForkRepos.reduce((sum, r) => sum + r.stars, 0);
-
-  // Extract pinned repo names from profile page
-  const pinnedNames = [...profileHtml.matchAll(/class="repo"[^>]*>\s*([^<\s]+)/g)].map((m) =>
-    m[1].trim()
-  );
-  const pinnedSet = new Set(pinnedNames);
-  const codeRepos = nonForkRepos.filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase());
-
-  // Aggregate language shares from non-fork repo pages (fallback to primary language count)
-  const langBytes = new Map();
-  const repoLangPages = await Promise.all(
-    codeRepos.slice(0, 12).map(async (r) => {
-      try {
-        const html = await fetch(r.url, { headers }).then((res) => (res.ok ? res.text() : ''));
-        return [...html.matchAll(/aria-label="([A-Za-z0-9+#.\s-]+?)\s+([\d.]+)"/g)].map((m) => [
-          m[1].trim(),
-          Math.round(Number(m[2]) * 100),
-        ]);
-      } catch {
-        return [];
-      }
-    })
-  );
-
-  for (const entries of repoLangPages) {
-    for (const [lang, weight] of entries) {
-      if (lang && weight > 0) {
-        langBytes.set(lang, (langBytes.get(lang) || 0) + weight);
-      }
-    }
-  }
-  if (langBytes.size === 0) {
-    for (const r of codeRepos) {
-      if (r.language && r.language !== '—') {
-        langBytes.set(r.language, (langBytes.get(r.language) || 0) + 100);
-      }
-    }
-  }
-
-  const pinned = codeRepos.filter((r) => pinnedSet.has(r.name));
-  const rest = codeRepos
-    .filter((r) => !pinnedSet.has(r.name))
-    .sort((a, b) => (b.stars - a.stars) || b.updatedAt.localeCompare(a.updatedAt));
-  const repositories = [...pinned, ...rest].slice(0, 6);
-
-  return { totalCommits, publicRepos, totalStars, langBytes, repositories };
 }
 
 async function main() {
@@ -654,9 +763,17 @@ async function main() {
     }
   }
 
-  const languages = computeLanguagePercentages(data.langBytes, 7);
+  const languages = computeLanguagePercentages(data.langBytes, 6);
 
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
+
+  // Clean up stale assets/repo-*.svg files before regenerating
+  for (const file of fs.readdirSync(ASSETS_DIR)) {
+    if (/^repo-\d+\.svg$/i.test(file)) {
+      fs.unlinkSync(path.join(ASSETS_DIR, file));
+    }
+  }
+
   fs.writeFileSync(path.join(ASSETS_DIR, 'hero.svg'), renderHeroSvg(), 'utf8');
   fs.writeFileSync(
     path.join(ASSETS_DIR, 'telemetry.svg'),
@@ -664,29 +781,40 @@ async function main() {
       totalCommits: data.totalCommits,
       publicRepos: data.publicRepos,
       totalStars: data.totalStars,
+      starredCount: data.starredCount,
       languages,
     }),
     'utf8'
   );
 
-  // Update README between markers if present, or write full clean template
-  if (fs.existsSync(README_PATH)) {
-    const existing = fs.readFileSync(README_PATH, 'utf8');
-    if (existing.includes('<!-- REPOS:START -->') && existing.includes('<!-- REPOS:END -->')) {
-      const updated = existing.replace(
-        /<!-- REPOS:START -->[\s\S]*?<!-- REPOS:END -->/,
-        `<!-- REPOS:START -->\n${renderReposMarkdown(data.repositories)}\n<!-- REPOS:END -->`
-      );
-      fs.writeFileSync(README_PATH, updated, 'utf8');
-    } else {
-      fs.writeFileSync(README_PATH, renderReadme(data.repositories), 'utf8');
-    }
-  } else {
-    fs.writeFileSync(README_PATH, renderReadme(data.repositories), 'utf8');
-  }
+  fs.writeFileSync(path.join(ASSETS_DIR, 'repos-header.svg'), renderReposHeaderSvg(), 'utf8');
+  data.repositories.forEach((repo, idx) => {
+    fs.writeFileSync(path.join(ASSETS_DIR, `repo-${idx}.svg`), renderRepoRowSvg(repo), 'utf8');
+  });
+
+  fs.writeFileSync(
+    path.join(ASSETS_DIR, 'footer-github.svg'),
+    renderFooterButtonSvg('[ GITHUB ]', 118),
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(ASSETS_DIR, 'footer-email.svg'),
+    renderFooterButtonSvg(`[ EMAIL: ${EMAIL} ]`, 308),
+    'utf8'
+  );
+
+  fs.writeFileSync(README_PATH, renderReadme(data.repositories), 'utf8');
 
   console.log(
-    `Generated assets: commits=${data.totalCommits}, repos=${data.publicRepos}, stars=${data.totalStars}, langs=${languages.length}, featured=${data.repositories.length}`
+    `Telemetry summary: commits=${data.totalCommits}, publicRepos=${data.publicRepos}, starsReceived=${data.totalStars}, starredCount=${data.starredCount}`
+  );
+  console.log(
+    'Languages:',
+    languages.map((l) => `${l.name}=${l.percent}% (${l.bytes})`).join(', ')
+  );
+  console.log(
+    'Featured repos:',
+    data.repositories.map((r) => `${r.name}(${r.language},${r.stars}*)`).join(', ')
   );
 }
 
