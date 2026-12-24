@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="100%" fill="none">
+  <defs>
+    <style>
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="900" height="288" fill="#0d1117" />
+
+  <!-- Top & Bottom Hairline Rules -->
+  <line x1="40" y1="16" x2="860" y2="16" stroke="#30363d" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="40" y1="272" x2="860" y2="272" stroke="#30363d" stroke-width="1" stroke-dasharray="3 4" />
+
+  <!-- Vertical Column Divider -->
+  <line x1="344" y1="32" x2="344" y2="256" stroke="#30363d" stroke-width="1" stroke-dasharray="3 4" />
+
+  <!-- 01 // METRICS -->
+  <text x="40" y="52" class="mono" font-size="11.5" font-weight="600" letter-spacing="2" fill="#8b949e">01 // METRICS</text>
+  <line x1="40" y1="66" x2="312" y2="66" stroke="#30363d" stroke-width="1" />
+  
+  <text x="40" y="104" class="mono" font-size="12" fill="#8b949e">COMMITS</text>
+  <text x="312" y="104" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="#f0f6fc">1,024</text>
+  <text x="40" y="136" class="mono" font-size="12" fill="#8b949e">REPOSITORIES</text>
+  <text x="312" y="136" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="#f0f6fc">19</text>
+  <text x="40" y="168" class="mono" font-size="12" fill="#8b949e">STARS</text>
+  <text x="312" y="168" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="#f0f6fc">0</text>
+  <text x="40" y="200" class="mono" font-size="12" fill="#8b949e">LOCATION</text>
+  <text x="312" y="200" text-anchor="end" class="mono" font-size="13.5" font-weight="600" fill="#f0f6fc">Hanoi, VN</text>
+
+  <!-- 02 // LANGUAGES -->
+  <text x="376" y="52" class="mono" font-size="11.5" font-weight="600" letter-spacing="2" fill="#8b949e">02 // LANGUAGES</text>
+  <line x1="376" y1="66" x2="860" y2="66" stroke="#30363d" stroke-width="1" />
+  
+  <text x="376" y="104" class="mono" font-size="12.5" fill="#f0f6fc">Rust</text>
+  <rect x="540" y="94" width="9" height="12" fill="#f0f6fc" /><rect x="552" y="94" width="9" height="12" fill="#f0f6fc" /><rect x="564" y="94" width="9" height="12" fill="#f0f6fc" /><rect x="576" y="94" width="9" height="12" fill="#f0f6fc" /><rect x="588" y="94" width="9" height="12" fill="#f0f6fc" /><rect x="600" y="94" width="9" height="12" fill="#21262d" /><rect x="612" y="94" width="9" height="12" fill="#21262d" /><rect x="624" y="94" width="9" height="12" fill="#21262d" /><rect x="636" y="94" width="9" height="12" fill="#21262d" /><rect x="648" y="94" width="9" height="12" fill="#21262d" /><rect x="660" y="94" width="9" height="12" fill="#21262d" /><rect x="672" y="94" width="9" height="12" fill="#21262d" /><rect x="684" y="94" width="9" height="12" fill="#21262d" /><rect x="696" y="94" width="9" height="12" fill="#21262d" /><rect x="708" y="94" width="9" height="12" fill="#21262d" /><rect x="720" y="94" width="9" height="12" fill="#21262d" />
+  <text x="860" y="104" text-anchor="end" class="mono" font-size="12.5" fill="#8b949e">29.4%</text>
+  <text x="376" y="132" class="mono" font-size="12.5" fill="#f0f6fc">Java</text>
+  <rect x="540" y="122" width="9" height="12" fill="#f0f6fc" /><rect x="552" y="122" width="9" height="12" fill="#f0f6fc" /><rect x="564" y="122" width="9" height="12" fill="#f0f6fc" /><rect x="576" y="122" width="9" height="12" fill="#f0f6fc" /><rect x="588" y="122" width="9" height="12" fill="#f0f6fc" /><rect x="600" y="122" width="9" height="12" fill="#21262d" /><rect x="612" y="122" width="9" height="12" fill="#21262d" /><rect x="624" y="122" width="9" height="12" fill="#21262d" /><rect x="636" y="122" width="9" height="12" fill="#21262d" /><rect x="648" y="122" width="9" height="12" fill="#21262d" /><rect x="660" y="122" width="9" height="12" fill="#21262d" /><rect x="672" y="122" width="9" height="12" fill="#21262d" /><rect x="684" y="122" width="9" height="12" fill="#21262d" /><rect x="696" y="122" width="9" height="12" fill="#21262d" /><rect x="708" y="122" width="9" height="12" fill="#21262d" /><rect x="720" y="122" width="9" height="12" fill="#21262d" />
+  <text x="860" y="132" text-anchor="end" class="mono" font-size="12.5" fill="#8b949e">29.4%</text>
+  <text x="376" y="160" class="mono" font-size="12.5" fill="#f0f6fc">TypeScript</text>
+  <rect x="540" y="150" width="9" height="12" fill="#f0f6fc" /><rect x="552" y="150" width="9" height="12" fill="#f0f6fc" /><rect x="564" y="150" width="9" height="12" fill="#f0f6fc" /><rect x="576" y="150" width="9" height="12" fill="#21262d" /><rect x="588" y="150" width="9" height="12" fill="#21262d" /><rect x="600" y="150" width="9" height="12" fill="#21262d" /><rect x="612" y="150" width="9" height="12" fill="#21262d" /><rect x="624" y="150" width="9" height="12" fill="#21262d" /><rect x="636" y="150" width="9" height="12" fill="#21262d" /><rect x="648" y="150" width="9" height="12" fill="#21262d" /><rect x="660" y="150" width="9" height="12" fill="#21262d" /><rect x="672" y="150" width="9" height="12" fill="#21262d" /><rect x="684" y="150" width="9" height="12" fill="#21262d" /><rect x="696" y="150" width="9" height="12" fill="#21262d" /><rect x="708" y="150" width="9" height="12" fill="#21262d" /><rect x="720" y="150" width="9" height="12" fill="#21262d" />
+  <text x="860" y="160" text-anchor="end" class="mono" font-size="12.5" fill="#8b949e">17.6%</text>
+  <text x="376" y="188" class="mono" font-size="12.5" fill="#f0f6fc">JavaScript</text>
+  <rect x="540" y="178" width="9" height="12" fill="#f0f6fc" /><rect x="552" y="178" width="9" height="12" fill="#f0f6fc" /><rect x="564" y="178" width="9" height="12" fill="#21262d" /><rect x="576" y="178" width="9" height="12" fill="#21262d" /><rect x="588" y="178" width="9" height="12" fill="#21262d" /><rect x="600" y="178" width="9" height="12" fill="#21262d" /><rect x="612" y="178" width="9" height="12" fill="#21262d" /><rect x="624" y="178" width="9" height="12" fill="#21262d" /><rect x="636" y="178" width="9" height="12" fill="#21262d" /><rect x="648" y="178" width="9" height="12" fill="#21262d" /><rect x="660" y="178" width="9" height="12" fill="#21262d" /><rect x="672" y="178" width="9" height="12" fill="#21262d" /><rect x="684" y="178" width="9" height="12" fill="#21262d" /><rect x="696" y="178" width="9" height="12" fill="#21262d" /><rect x="708" y="178" width="9" height="12" fill="#21262d" /><rect x="720" y="178" width="9" height="12" fill="#21262d" />
+  <text x="860" y="188" text-anchor="end" class="mono" font-size="12.5" fill="#8b949e">11.8%</text>
+  <text x="376" y="216" class="mono" font-size="12.5" fill="#f0f6fc">Python</text>
+  <rect x="540" y="206" width="9" height="12" fill="#f0f6fc" /><rect x="552" y="206" width="9" height="12" fill="#21262d" /><rect x="564" y="206" width="9" height="12" fill="#21262d" /><rect x="576" y="206" width="9" height="12" fill="#21262d" /><rect x="588" y="206" width="9" height="12" fill="#21262d" /><rect x="600" y="206" width="9" height="12" fill="#21262d" /><rect x="612" y="206" width="9" height="12" fill="#21262d" /><rect x="624" y="206" width="9" height="12" fill="#21262d" /><rect x="636" y="206" width="9" height="12" fill="#21262d" /><rect x="648" y="206" width="9" height="12" fill="#21262d" /><rect x="660" y="206" width="9" height="12" fill="#21262d" /><rect x="672" y="206" width="9" height="12" fill="#21262d" /><rect x="684" y="206" width="9" height="12" fill="#21262d" /><rect x="696" y="206" width="9" height="12" fill="#21262d" /><rect x="708" y="206" width="9" height="12" fill="#21262d" /><rect x="720" y="206" width="9" height="12" fill="#21262d" />
+  <text x="860" y="216" text-anchor="end" class="mono" font-size="12.5" fill="#8b949e">5.9%</text>
+  <text x="376" y="244" class="mono" font-size="12.5" fill="#f0f6fc">C++</text>
+  <rect x="540" y="234" width="9" height="12" fill="#f0f6fc" /><rect x="552" y="234" width="9" height="12" fill="#21262d" /><rect x="564" y="234" width="9" height="12" fill="#21262d" /><rect x="576" y="234" width="9" height="12" fill="#21262d" /><rect x="588" y="234" width="9" height="12" fill="#21262d" /><rect x="600" y="234" width="9" height="12" fill="#21262d" /><rect x="612" y="234" width="9" height="12" fill="#21262d" /><rect x="624" y="234" width="9" height="12" fill="#21262d" /><rect x="636" y="234" width="9" height="12" fill="#21262d" /><rect x="648" y="234" width="9" height="12" fill="#21262d" /><rect x="660" y="234" width="9" height="12" fill="#21262d" /><rect x="672" y="234" width="9" height="12" fill="#21262d" /><rect x="684" y="234" width="9" height="12" fill="#21262d" /><rect x="696" y="234" width="9" height="12" fill="#21262d" /><rect x="708" y="234" width="9" height="12" fill="#21262d" /><rect x="720" y="234" width="9" height="12" fill="#21262d" />
+  <text x="860" y="244" text-anchor="end" class="mono" font-size="12.5" fill="#8b949e">5.9%</text>
+</svg>
